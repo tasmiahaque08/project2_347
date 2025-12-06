@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:project_62i/profile_page.dart';
 
 void main() {
   runApp(const MaterialApp(home: HomePage()));
@@ -20,11 +22,12 @@ class HomePage extends StatelessWidget {
       ),
       drawer: NavigationDrawer(
         children: [
+          
           DrawerHeader(
             child: UserAccountsDrawerHeader(
               decoration: const BoxDecoration(color: Colors.lightBlueAccent),
-              accountName: const Text("Name"),
-              accountEmail: const Text("Email"),
+              accountName: const Text("Tasmia Haque"),
+              accountEmail: const Text("tasmiahaque@gmail.com"),
             ),
           ),
           ListTile(
@@ -47,8 +50,11 @@ class HomePage extends StatelessWidget {
         shape: const CircleBorder(),
         child: const Icon(Icons.add),
       ),
-      body: const Center(
-        child: Text(
+      body: 
+      Column(mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset("assests/image/5724.WEBP",height: 200,width:200),
+        Text(
           "Homepage",
           textAlign: TextAlign.center,
           style: TextStyle(
@@ -58,6 +64,37 @@ class HomePage extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
+        Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20,0,10,0),
+              child: ElevatedButton(
+                onPressed:(){
+                  Navigator.push(context,MaterialPageRoute(builder:(context){
+                    return ProfilePage();
+                  },
+              
+                  
+                  ),
+                  );
+                },style: ElevatedButton.styleFrom(
+              
+               backgroundColor: Colors.blueGrey, 
+               foregroundColor: Colors.blueAccent,          
+              
+                fixedSize: Size(150, 50),
+                ),
+              child: Text("Elevated"),
+              ),
+            ),
+            
+            OutlinedButton(onPressed: () {}, child: Text("Outlined")),
+            SizedBox(width:20),
+            TextButton(onPressed:() {}, child: Text("Hello")),
+          ],
+
+        )
+        ],
       ),
     );
   }
